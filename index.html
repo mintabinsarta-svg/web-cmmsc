@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUMDes CMMSC - Cikahuripan Makmur Mandiri Sejahtera</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .hero-slider {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .active-nav {
+            background: #3b82f6;
+            color: white;
+        }
+        .active-admin-tab {
+            background: #3b82f6;
+            color: white;
+        }
+        .admin-tab-btn {
+            transition: all 0.3s ease;
+        }
+        .admin-tab-btn:hover {
+            background: #e5e7eb;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-gradient-to-br from-green-600 to-blue-600 rounded-full flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7v10c0 5.55 3.84 9.74 9 11 5.16-1.26 9-5.45 9-11V7l-10-5z"/>
+                            <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" fill="none"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-800">BUMDes CMMSC</h1>
+                        <p class="text-sm text-gray-600">Desa Cikahuripan</p>
+                    </div>
+                </div>
+                
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#" onclick="showPage('home')" class="nav-link px-3 py-2 rounded-lg text-gray-700 hover:bg-blue-100 transition-colors">Beranda</a>
+                    <a href="#" onclick="showPage('profile')" class="nav-link px-3 py-2 rounded-lg text-gray-700 hover:bg-blue-100 transition-colors">Profil</a>
+                    <a href="#" onclick="showPage('units')" class="nav-link px-3 py-2 rounded-lg text-gray-700 hover:bg-blue-100 transition-colors">Unit Usaha</a>
+                    <a href="#" onclick="showPage('services')" class="nav-link px-3 py-2 rounded-lg text-gray-700 hover:bg-blue-100 transition-colors">Layanan</a>
+                    <a href="#" onclick="showPage('news')" class="nav-link px-3 py-2 rounded-lg text-gray-700 hover:bg-blue-100 transition-colors">Berita</a>
+                    <a href="#" onclick="showPage('gallery')" class="nav-link px-3 py-2 rounded-lg text-gray-700 hover:bg-blue-100 transition-colors">Galeri</a>
+                    <a href="#" onclick="showPage('reports')" class="nav-link px-3 py-2 rounded-lg text-gray-700 hover:bg-blue-100 transition-colors">Laporan</a>
+                    <a href="#" onclick="showPage('contact')" class="nav-link px-3 py-2 rounded-lg text-gray-700 hover:bg-blue-100 transition-colors">Kontak</a>
+                    <a href="#" onclick="showPage('admin')" class="nav-link px-3 py-2 rounded-lg text-red-700 hover:bg-red-100 transition-colors">
+                        <i class="fas fa-cog mr-1"></i>Admin
+                    </a>
+                </nav>
+
+                <button class="md:hidden" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars text-2xl text-gray-700"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-4 space-y-2">
+                <a href="#" onclick="showPage('home')" class="block px-3 py-2 rounded-lg text-gray-700 hover:bg-blue-100">Beranda</a>
+                <a href="#" onclick="showPage('profile')" class="block px-3 py-2 rounded-lg text-gray-700 hover:bg-blue-100">Profil</a>
+                <a href="#" onclick="showPage('units')" class="block px-3 py-2 rounded-lg text-gray-700 hover:bg-blue-100">Unit Usaha</a>
+                <a href="#" onclick="showPage('services')" class="block px-3 py-2 rounded-lg text-gray-700 hover:bg-blue-100">Layanan</a>
+                <a href="#" onclick="showPage('news')" class="block px-3 py-2 rounded-lg text-gray-700 hover:bg-blue-100">Berita</a>
+                <a href="#" onclick="showPage('gallery')" class="block px-3 py-2 rounded-lg text-gray-700 hover:bg-blue-100">Galeri</a>
+                <a href="#" onclick="showPage('reports')" class="block px-3 py-2 rounded-lg text-gray-700 hover:bg-blue-100">Laporan</a>
+                <a href="#" onclick="showPage('contact')" class="block px-3 py-2 rounded-lg text-gray-700 hover:bg-blue-100">Kontak</a>
+                <a href="#" onclick="showPage('admin')" class="block px-3 py-2 rounded-lg text-red-700 hover:bg-red-100">
+                    <i class="fas fa-cog mr-2"></i>Admin
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+        <!-- Home Page -->
+        <div id="homePage" class="page">
+            <!-- Hero Section -->
+            <section class="hero-slider text-white py-20">
+                <div class="container mx-auto px-4 text-center">
+                    <h2 class="text-4xl md:text-6xl font-bold mb-6">BUMDes CMMSC</h2>
+                    <p class="text-xl md:text-2xl mb-8">Cikahuripan Makmur Mandiri Sejahtera</p>
+                    <div class="flex flex-col md:flex-row gap-4 justify-center">
+                        <button onclick="showPage('units')" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                            Lihat Unit Usaha
+                        </button>
+                        <button onclick="showPage('services')" class="border-2 border-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors">
+                            Layanan Online
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Director's Message -->
+            <section class="py-16 bg-white">
+                <div class="container mx-auto px-4">
+                    <div class="max-w-4xl mx-auto text-center">
+                        <div class="w-24 h-24 bg-gray-300 rounded-full mx-auto mb-6 flex items-center justify-center">
+                            <i class="fas fa-user text-3xl text-gray-600"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Sambutan Direktur</h3>
+                        <p class="text-gray-600 text-lg leading-relaxed mb-6">
+                            "Selamat datang di website BUMDes CMMSC. Kami berkomitmen untuk mengembangkan ekonomi desa Cikahuripan melalui berbagai unit usaha yang berkelanjutan dan bermanfaat bagi seluruh masyarakat desa."
+                        </p>
+                        <p class="font-semibold text-gray-800">H. Ahmad Fauzi, S.E.</p>
+                        <p class="text-gray-600">Direktur BUMDes CMMSC</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Business Units Highlight -->
+            <section class="py-16 bg-gray-50">
+                <div class="container mx-auto px-4">
+                    <h3 class="text-3xl font-bold text-center mb-12">Unit Usaha Kami</h3>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white p-6 rounded-lg shadow-md card-hover">
+                            <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-wifi text-2xl text-blue-600"></i>
+                            </div>
+                            <h4 class="text-xl font-semibold mb-2">Internet Desa (DesGo.Net)</h4>
+                            <p class="text-gray-600">Layanan internet berkecepatan tinggi untuk seluruh warga desa</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md card-hover">
+                            <div class="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-store text-2xl text-green-600"></i>
+                            </div>
+                            <h4 class="text-xl font-semibold mb-2">Perdagangan & Jasa</h4>
+                            <p class="text-gray-600">Toko BUMDes, sewa kios, dan sewa lapangan</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md card-hover">
+                            <div class="w-16 h-16 bg-yellow-100 rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-recycle text-2xl text-yellow-600"></i>
+                            </div>
+                            <h4 class="text-xl font-semibold mb-2">Pengelolaan Sampah</h4>
+                            <p class="text-gray-600">Unit pengelolaan sampah untuk lingkungan yang bersih</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md card-hover">
+                            <div class="w-16 h-16 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                                <i class="fas fa-egg text-2xl text-red-600"></i>
+                            </div>
+                            <h4 class="text-xl font-semibold mb-2">Ketahanan Pangan</h4>
+                            <p class="text-gray-600">Peternakan ayam petelur dan ketahanan pangan desa</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="py-16 bg-white">
+                <div class="container mx-auto px-4">
+                    <h3 class="text-3xl font-bold text-center mb-12">Testimoni Masyarakat</h3>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-gray-50 p-6 rounded-lg">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-user text-white"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold">Sari Dewi</h5>
+                                    <p class="text-sm text-gray-600">Warga RT 02</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">"Internet desa sangat membantu anak-anak belajar online. Harga terjangkau dan koneksi stabil."</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-user text-white"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold">Ahmad Rizki</h5>
+                                    <p class="text-sm text-gray-600">Pedagang Lokal</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">"Toko BUMDes lengkap dan harga bersaing. Sangat memudahkan untuk belanja kebutuhan sehari-hari."</p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-user text-white"></i>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold">Ibu Marni</h5>
+                                    <p class="text-sm text-gray-600">Petani</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">"Program lumbung pangan sangat membantu petani dalam menjual hasil panen dengan harga yang adil."</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Latest News -->
+            <section class="py-16 bg-gray-50">
+                <div class="container mx-auto px-4">
+                    <h3 class="text-3xl font-bold text-center mb-12">Berita Terbaru</h3>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <article class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                            <div class="h-48 bg-gradient-to-r from-blue-400 to-blue-600"></div>
+                            <div class="p-6">
+                                <span class="text-sm text-blue-600 font-semibold">15 Januari 2024</span>
+                                <h4 class="text-xl font-semibold mt-2 mb-3">Launching Internet Desa Fiber Optik</h4>
+                                <p class="text-gray-600">BUMDes meluncurkan layanan internet fiber optik dengan kecepatan hingga 100 Mbps untuk seluruh warga desa.</p>
+                            </div>
+                        </article>
+                        <article class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                            <div class="h-48 bg-gradient-to-r from-green-400 to-green-600"></div>
+                            <div class="p-6">
+                                <span class="text-sm text-blue-600 font-semibold">10 Januari 2024</span>
+                                <h4 class="text-xl font-semibold mt-2 mb-3">Pembukaan Toko BUMDes Cabang Baru</h4>
+                                <p class="text-gray-600">Toko BUMDes membuka cabang baru di RT 05 untuk melayani masyarakat dengan lebih baik.</p>
+                            </div>
+                        </article>
+                        <article class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                            <div class="h-48 bg-gradient-to-r from-yellow-400 to-yellow-600"></div>
+                            <div class="p-6">
+                                <span class="text-sm text-blue-600 font-semibold">5 Januari 2024</span>
+                                <h4 class="text-xl font-semibold mt-2 mb-3">Program Pelatihan UMKM</h4>
+                                <p class="text-gray-600">BUMDes mengadakan pelatihan UMKM untuk meningkatkan keterampilan wirausaha masyarakat desa.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profilePage" class="page hidden">
+            <section class="py-16 bg-white">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-4xl font-bold text-center mb-12">Profil BUMDes CMMSC</h2>
+                    
+                    <!-- History -->
+                    <div class="max-w-4xl mx-auto mb-16">
+                        <h3 class="text-2xl font-bold mb-6">Sejarah</h3>
+                        <p class="text-gray-700 leading-relaxed mb-4">
+                            BUMDes Cikahuripan Makmur Mandiri Sejahtera Cikahuripan (CMMSC) didirikan pada tahun 2020 
+                            berdasarkan Peraturan Desa Cikahuripan. Pendirian BUMDes ini merupakan inisiatif masyarakat 
+                            desa Cikahuripan untuk mengembangkan ekonomi lokal dan meningkatkan kesejahteraan warga.
+                        </p>
+                        <p class="text-gray-700 leading-relaxed">
+                            Berlokasi di Jl. Klapanunggal - Bojong, Kp. Palahlar RT. 019/008, Desa Cikahuripan, 
+                            Kecamatan Klapanunggal, Kabupaten Bogor, Provinsi Jawa Barat. BUMDes berkembang pesat 
+                            dengan berbagai unit usaha yang melayani kebutuhan masyarakat desa.
+                        </p>
+                    </div>
+
+                    <!-- Vision & Mission -->
+                    <div class="grid md:grid-cols-2 gap-8 mb-16">
+                        <div class="bg-blue-50 p-8 rounded-lg">
+                            <h3 class="text-2xl font-bold mb-4 text-blue-800">Visi</h3>
+                            <p class="text-gray-700">
+                                Menjadi BUMDes terdepan dalam mengembangkan ekonomi desa yang berkelanjutan, 
+                                mandiri, dan berdaya saing tinggi untuk kesejahteraan masyarakat.
+                            </p>
+                        </div>
+                        <div class="bg-green-50 p-8 rounded-lg">
+                            <h3 class="text-2xl font-bold mb-4 text-green-800">Misi</h3>
+                            <ul class="text-gray-700 space-y-2">
+                                <li>• Mengembangkan unit usaha yang profitable dan berkelanjutan</li>
+                                <li>• Memberdayakan masyarakat desa melalui program ekonomi</li>
+                                <li>• Meningkatkan PADes melalui dividen BUMDes</li>
+                                <li>• Menciptakan lapangan kerja bagi warga desa</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Organization Structure -->
+                    <div class="mb-16">
+                        <h3 class="text-2xl font-bold mb-8 text-center">Struktur Organisasi</h3>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="text-center">
+                                <div class="w-24 h-24 bg-blue-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                    <i class="fas fa-user-tie text-2xl text-blue-600"></i>
+                                </div>
+                                <h4 class="font-semibold">H. Ahmad Fauzi, S.E.</h4>
+                                <p class="text-gray-600">Direktur</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-24 h-24 bg-green-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                    <i class="fas fa-user-tie text-2xl text-green-600"></i>
+                                </div>
+                                <h4 class="font-semibold">Siti Nurhasanah, S.Pd.</h4>
+                                <p class="text-gray-600">Sekretaris</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-24 h-24 bg-yellow-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                    <i class="fas fa-user-tie text-2xl text-yellow-600"></i>
+                                </div>
+                                <h4 class="font-semibold">Dedi Kurniawan, S.Ak.</h4>
+                                <p class="text-gray-600">Bendahara</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Legal Documents -->
+                    <div class="bg-gray-50 p-8 rounded-lg">
+                        <h3 class="text-2xl font-bold mb-6">Legalitas</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold mb-2">Dokumen Pendirian</h4>
+                                <ul class="text-gray-700 space-y-1">
+                                    <li>• Perdes Cikahuripan No. 02 Tahun 2020</li>
+                                    <li>• AD/ART BUMDes CMMSC</li>
+                                    <li>• SK Kemenkumham No. AHU-0012345.AH.01.30</li>
+                                    <li>• NPWP: 32.123.456.7-414.000</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-2">Laporan Tahunan</h4>
+                                <div class="space-y-2">
+                                    <button class="block w-full text-left bg-white p-3 rounded border hover:bg-gray-50">
+                                        <i class="fas fa-download mr-2"></i>Laporan Tahunan 2023
+                                    </button>
+                                    <button class="block w-full text-left bg-white p-3 rounded border hover:bg-gray-50">
+                                        <i class="fas fa-download mr-2"></i>Laporan Tahunan 2022
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Business Units Page -->
+        <div id="unitsPage" class="page hidden">
+            <section class="py-16 bg-white">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-4xl font-bold text-center mb-12">Unit Usaha BUMDes</h2>
+                    
+                    <!-- Internet Desa -->
+                    <div class="mb-16 bg-blue-50 p-8 rounded-lg">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-blue-600 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-wifi text-2xl text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">Internet Desa (DesGo.Net)</h3>
+                                <p class="text-gray-600">Layanan Internet Service Provider Lokal</p>
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="bg-white p-6 rounded-lg">
+                                <h4 class="font-semibold mb-2">Paket Rumahan</h4>
+                                <p class="text-2xl font-bold text-blue-600 mb-2">Rp 150.000/bulan</p>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• Kecepatan 25 Mbps</li>
+                                    <li>• Unlimited Kuota</li>
+                                    <li>• Free Instalasi</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg">
+                                <h4 class="font-semibold mb-2">Paket Bisnis</h4>
+                                <p class="text-2xl font-bold text-blue-600 mb-2">Rp 300.000/bulan</p>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• Kecepatan 50 Mbps</li>
+                                    <li>• Unlimited Kuota</li>
+                                    <li>• Priority Support</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg">
+                                <h4 class="font-semibold mb-2">Paket Premium</h4>
+                                <p class="text-2xl font-bold text-blue-600 mb-2">Rp 500.000/bulan</p>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• Kecepatan 100 Mbps</li>
+                                    <li>• Unlimited Kuota</li>
+                                    <li>• 24/7 Support</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button onclick="showServiceForm('internet')" class="mt-6 bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700">
+                            Daftar Sekarang
+                        </button>
+                    </div>
+
+                    <!-- Toko BUMDes -->
+                    <div class="mb-16 bg-green-50 p-8 rounded-lg">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-green-600 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-store text-2xl text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">Toko BUMDes</h3>
+                                <p class="text-gray-600">Perdagangan & Jasa</p>
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-4 gap-4">
+                            <div class="bg-white p-4 rounded-lg text-center">
+                                <div class="w-16 h-16 bg-gray-200 rounded mx-auto mb-3"></div>
+                                <h5 class="font-semibold">Beras Premium</h5>
+                                <p class="text-green-600 font-bold">Rp 12.000/kg</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg text-center">
+                                <div class="w-16 h-16 bg-gray-200 rounded mx-auto mb-3"></div>
+                                <h5 class="font-semibold">Minyak Goreng</h5>
+                                <p class="text-green-600 font-bold">Rp 15.000/liter</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg text-center">
+                                <div class="w-16 h-16 bg-gray-200 rounded mx-auto mb-3"></div>
+                                <h5 class="font-semibold">Gula Pasir</h5>
+                                <p class="text-green-600 font-bold">Rp 14.000/kg</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg text-center">
+                                <div class="w-16 h-16 bg-gray-200 rounded mx-auto mb-3"></div>
+                                <h5 class="font-semibold">Gas 3kg</h5>
+                                <p class="text-green-600 font-bold">Rp 20.000/tabung</p>
+                            </div>
+                        </div>
+                        <button onclick="showServiceForm('toko')" class="mt-6 bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700">
+                            Pesan Online
+                        </button>
+                    </div>
+
+                    <!-- Sewa Kios -->
+                    <div class="mb-16 bg-yellow-50 p-8 rounded-lg">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-yellow-600 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-building text-2xl text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">Penyewaan Kios & Lapangan</h3>
+                                <p class="text-gray-600">Fasilitas untuk Usaha & Event</p>
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="bg-white p-6 rounded-lg">
+                                <h4 class="font-semibold mb-2">Kios Kecil</h4>
+                                <p class="text-2xl font-bold text-yellow-600 mb-2">Rp 500.000/bulan</p>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• Ukuran 3x3 meter</li>
+                                    <li>• Listrik & Air</li>
+                                    <li>• Lokasi Strategis</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg">
+                                <h4 class="font-semibold mb-2">Kios Besar</h4>
+                                <p class="text-2xl font-bold text-yellow-600 mb-2">Rp 1.000.000/bulan</p>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• Ukuran 6x6 meter</li>
+                                    <li>• Listrik & Air</li>
+                                    <li>• Parkir Luas</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg">
+                                <h4 class="font-semibold mb-2">Lapangan</h4>
+                                <p class="text-2xl font-bold text-yellow-600 mb-2">Rp 200.000/hari</p>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• Lapangan Serbaguna</li>
+                                    <li>• Sound System</li>
+                                    <li>• Kursi & Meja</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button onclick="showServiceForm('sewa')" class="mt-6 bg-yellow-600 text-white px-6 py-3 rounded-lg hover:bg-yellow-700">
+                            Booking Sekarang
+                        </button>
+                    </div>
+
+                    <!-- Pengelolaan Sampah -->
+                    <div class="mb-16 bg-yellow-50 p-8 rounded-lg">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-yellow-600 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-recycle text-2xl text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">Unit Pengelolaan Sampah</h3>
+                                <p class="text-gray-600">Pengelolaan Sampah Terpadu</p>
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="bg-white p-6 rounded-lg">
+                                <h4 class="font-semibold mb-2">Pengumpulan Sampah</h4>
+                                <p class="text-2xl font-bold text-yellow-600 mb-2">Rp 25.000/bulan</p>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• Pengambilan 3x seminggu</li>
+                                    <li>• Sampah organik & anorganik</li>
+                                    <li>• Area RT/RW</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg">
+                                <h4 class="font-semibold mb-2">Bank Sampah</h4>
+                                <p class="text-2xl font-bold text-yellow-600 mb-2">Tabungan Sampah</p>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• Tukar sampah dengan uang</li>
+                                    <li>• Plastik, kertas, logam</li>
+                                    <li>• Sistem poin reward</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg">
+                                <h4 class="font-semibold mb-2">Kompos Organik</h4>
+                                <p class="text-2xl font-bold text-yellow-600 mb-2">Rp 15.000/kg</p>
+                                <ul class="text-sm text-gray-600 space-y-1">
+                                    <li>• Pupuk organik berkualitas</li>
+                                    <li>• Dari sampah organik desa</li>
+                                    <li>• Ramah lingkungan</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ketahanan Pangan -->
+                    <div class="bg-red-50 p-8 rounded-lg">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-red-600 rounded-lg flex items-center justify-center mr-4">
+                                <i class="fas fa-egg text-2xl text-white"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">Unit Ketahanan Pangan</h3>
+                                <p class="text-gray-600">Peternakan Ayam Petelur</p>
+                            </div>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="bg-white p-6 rounded-lg">
+                                <h4 class="font-semibold mb-4">Peternakan Ayam Petelur</h4>
+                                <ul class="text-gray-600 space-y-2">
+                                    <li>• Telur segar setiap hari</li>
+                                    <li>• Harga: Rp 28.000/kg</li>
+                                    <li>• Kualitas terjamin</li>
+                                    <li>• Delivery ke rumah</li>
+                                    <li>• Kapasitas 1000 ekor ayam</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg">
+                                <h4 class="font-semibold mb-4">Program Ketahanan Pangan</h4>
+                                <ul class="text-gray-600 space-y-2">
+                                    <li>• Penyediaan protein hewani</li>
+                                    <li>• Harga terjangkau untuk warga</li>
+                                    <li>• Kemitraan dengan peternak lokal</li>
+                                    <li>• Edukasi gizi masyarakat</li>
+                                    <li>• Stok pangan darurat</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Services Page -->
+        <div id="servicesPage" class="page hidden">
+            <section class="py-16 bg-white">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-4xl font-bold text-center mb-12">Layanan Online</h2>
+                    
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="bg-blue-50 p-8 rounded-lg text-center">
+                            <i class="fas fa-wifi text-4xl text-blue-600 mb-4"></i>
+                            <h3 class="text-xl font-bold mb-4">Pendaftaran Internet</h3>
+                            <p class="text-gray-600 mb-6">Daftar layanan internet desa dengan mudah dan cepat</p>
+                            <button onclick="showServiceForm('internet')" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700">
+                                Daftar Sekarang
+                            </button>
+                        </div>
+                        
+                        <div class="bg-green-50 p-8 rounded-lg text-center">
+                            <i class="fas fa-shopping-cart text-4xl text-green-600 mb-4"></i>
+                            <h3 class="text-xl font-bold mb-4">Pemesanan Produk</h3>
+                            <p class="text-gray-600 mb-6">Pesan produk toko BUMDes secara online</p>
+                            <button onclick="showServiceForm('toko')" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700">
+                                Pesan Sekarang
+                            </button>
+                        </div>
+                        
+                        <div class="bg-yellow-50 p-8 rounded-lg text-center">
+                            <i class="fas fa-building text-4xl text-yellow-600 mb-4"></i>
+                            <h3 class="text-xl font-bold mb-4">Booking Kios</h3>
+                            <p class="text-gray-600 mb-6">Sewa kios dan lapangan untuk kebutuhan usaha</p>
+                            <button onclick="showServiceForm('sewa')" class="bg-yellow-600 text-white px-6 py-3 rounded-lg hover:bg-yellow-700">
+                                Booking Sekarang
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Payment Methods -->
+                    <div class="mt-16 bg-gray-50 p-8 rounded-lg">
+                        <h3 class="text-2xl font-bold text-center mb-8">Metode Pembayaran</h3>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <div class="bg-white p-6 rounded-lg shadow-md">
+                                <div class="text-center mb-4">
+                                    <i class="fas fa-money-bill-wave text-4xl text-green-600 mb-3"></i>
+                                    <h4 class="font-bold text-lg">Pembayaran Tunai</h4>
+                                </div>
+                                <div class="text-sm text-gray-600 space-y-2">
+                                    <p><i class="fas fa-map-marker-alt mr-2 text-red-500"></i><strong>Lokasi:</strong></p>
+                                    <p class="ml-6">Kantor BUMDes CMMSC</p>
+                                    <p class="ml-6">Kp. Palahlar RT. 019/008</p>
+                                    <p class="ml-6">Desa Cikahuripan</p>
+                                    <p><i class="fas fa-clock mr-2 text-blue-500"></i><strong>Jam Operasional:</strong></p>
+                                    <p class="ml-6">Senin - Jumat: 08:00 - 16:00</p>
+                                    <p class="ml-6">Sabtu: 08:00 - 12:00</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-lg shadow-md">
+                                <div class="text-center mb-4">
+                                    <i class="fas fa-university text-4xl text-blue-600 mb-3"></i>
+                                    <h4 class="font-bold text-lg">Transfer Bank BRI</h4>
+                                </div>
+                                <div class="text-sm text-gray-600 space-y-2">
+                                    <p><strong>Bank BRI</strong></p>
+                                    <p><strong>No. Rekening:</strong></p>
+                                    <p class="font-mono text-lg font-bold text-blue-600">1234-5678-9012-3456</p>
+                                    <p><strong>Atas Nama:</strong></p>
+                                    <p>BUMDes CMMSC</p>
+                                    <p class="text-red-600 font-semibold mt-3">
+                                        <i class="fas fa-exclamation-triangle mr-1"></i>
+                                        Kirim bukti transfer via WhatsApp
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-lg shadow-md">
+                                <div class="text-center mb-4">
+                                    <i class="fas fa-mobile-alt text-4xl text-blue-500 mb-3"></i>
+                                    <h4 class="font-bold text-lg">DANA E-Wallet</h4>
+                                </div>
+                                <div class="text-sm text-gray-600 space-y-2">
+                                    <p><strong>Nomor DANA:</strong></p>
+                                    <p class="font-mono text-lg font-bold text-blue-500">082125415593</p>
+                                    <p><strong>Atas Nama:</strong></p>
+                                    <p>BUMDes CMMSC</p>
+                                    <div class="mt-3 p-2 bg-blue-50 rounded">
+                                        <p class="text-xs text-blue-700">
+                                            <i class="fas fa-info-circle mr-1"></i>
+                                            Transfer langsung ke nomor DANA atau scan QR Code
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-lg shadow-md">
+                                <div class="text-center mb-4">
+                                    <i class="fas fa-qrcode text-4xl text-purple-600 mb-3"></i>
+                                    <h4 class="font-bold text-lg">QRIS & E-Wallet</h4>
+                                </div>
+                                <div class="text-sm text-gray-600 space-y-2">
+                                    <p><strong>Tersedia:</strong></p>
+                                    <div class="space-y-1">
+                                        <p><i class="fas fa-check text-green-500 mr-2"></i>QRIS (Semua Bank)</p>
+                                        <p><i class="fas fa-check text-green-500 mr-2"></i>GoPay</p>
+                                        <p><i class="fas fa-check text-green-500 mr-2"></i>OVO</p>
+                                        <p><i class="fas fa-check text-green-500 mr-2"></i>ShopeePay</p>
+                                    </div>
+                                    <div class="mt-3 p-2 bg-purple-50 rounded">
+                                        <p class="text-xs text-purple-700">
+                                            <i class="fas fa-mobile-alt mr-1"></i>
+                                            Scan QR Code saat konfirmasi pesanan
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Payment Instructions -->
+                        <div class="mt-8 bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded-r-lg">
+                            <h4 class="font-bold text-yellow-800 mb-3">
+                                <i class="fas fa-info-circle mr-2"></i>Petunjuk Pembayaran
+                            </h4>
+                            <div class="text-sm text-yellow-700 space-y-2">
+                                <p><strong>1.</strong> Pilih metode pembayaran yang diinginkan</p>
+                                <p><strong>2.</strong> Lakukan pembayaran sesuai nominal yang tertera</p>
+                                <p><strong>3.</strong> Kirim bukti pembayaran ke WhatsApp: <strong>082125415593</strong></p>
+                                <p><strong>4.</strong> Sertakan nama dan jenis layanan yang dipesan</p>
+                                <p><strong>5.</strong> Tunggu konfirmasi dari admin BUMDes (maks. 2x24 jam)</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Contact for Payment -->
+                        <div class="mt-6 text-center">
+                            <p class="text-gray-600 mb-4">Butuh bantuan pembayaran?</p>
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                                <a href="https://wa.me/6282125415593" target="_blank" rel="noopener noreferrer" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 inline-flex items-center justify-center">
+                                    <i class="fab fa-whatsapp mr-2"></i>WhatsApp Admin
+                                </a>
+                                <a href="tel:082125415593" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 inline-flex items-center justify-center">
+                                    <i class="fas fa-phone mr-2"></i>Telepon Langsung
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- News Page -->
+        <div id="newsPage" class="page hidden">
+            <section class="py-16 bg-white">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-4xl font-bold text-center mb-12">Berita & Artikel</h2>
+                    
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <article class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                            <div class="h-48 bg-gradient-to-r from-blue-400 to-blue-600"></div>
+                            <div class="p-6">
+                                <span class="text-sm text-blue-600 font-semibold">15 Januari 2024</span>
+                                <h3 class="text-xl font-semibold mt-2 mb-3">Launching Internet Desa Fiber Optik</h3>
+                                <p class="text-gray-600 mb-4">BUMDes meluncurkan layanan internet fiber optik dengan kecepatan hingga 100 Mbps untuk seluruh warga desa.</p>
+                                <button class="text-blue-600 font-semibold hover:underline">Baca Selengkapnya</button>
+                            </div>
+                        </article>
+
+                        <article class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                            <div class="h-48 bg-gradient-to-r from-green-400 to-green-600"></div>
+                            <div class="p-6">
+                                <span class="text-sm text-blue-600 font-semibold">10 Januari 2024</span>
+                                <h3 class="text-xl font-semibold mt-2 mb-3">Pembukaan Toko BUMDes Cabang Baru</h3>
+                                <p class="text-gray-600 mb-4">Toko BUMDes membuka cabang baru di RT 05 untuk melayani masyarakat dengan lebih baik.</p>
+                                <button class="text-blue-600 font-semibold hover:underline">Baca Selengkapnya</button>
+                            </div>
+                        </article>
+
+                        <article class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                            <div class="h-48 bg-gradient-to-r from-yellow-400 to-yellow-600"></div>
+                            <div class="p-6">
+                                <span class="text-sm text-blue-600 font-semibold">5 Januari 2024</span>
+                                <h3 class="text-xl font-semibold mt-2 mb-3">Program Pelatihan UMKM</h3>
+                                <p class="text-gray-600 mb-4">BUMDes mengadakan pelatihan UMKM untuk meningkatkan keterampilan wirausaha masyarakat desa.</p>
+                                <button class="text-blue-600 font-semibold hover:underline">Baca Selengkapnya</button>
+                            </div>
+                        </article>
+
+                        <article class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                            <div class="h-48 bg-gradient-to-r from-purple-400 to-purple-600"></div>
+                            <div class="p-6">
+                                <span class="text-sm text-blue-600 font-semibold">1 Januari 2024</span>
+                                <h3 class="text-xl font-semibold mt-2 mb-3">Laporan Keuangan Tahunan 2023</h3>
+                                <p class="text-gray-600 mb-4">BUMDes mempublikasikan laporan keuangan tahunan 2023 dengan pertumbuhan yang positif.</p>
+                                <button class="text-blue-600 font-semibold hover:underline">Baca Selengkapnya</button>
+                            </div>
+                        </article>
+
+                        <article class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                            <div class="h-48 bg-gradient-to-r from-red-400 to-red-600"></div>
+                            <div class="p-6">
+                                <span class="text-sm text-blue-600 font-semibold">28 Desember 2023</span>
+                                <h3 class="text-xl font-semibold mt-2 mb-3">Panen Raya Padi Organik</h3>
+                                <p class="text-gray-600 mb-4">Program lumbung pangan BUMDes berhasil memanen 50 ton padi organik berkualitas tinggi.</p>
+                                <button class="text-blue-600 font-semibold hover:underline">Baca Selengkapnya</button>
+                            </div>
+                        </article>
+
+                        <article class="bg-white rounded-lg shadow-md overflow-hidden card-hover">
+                            <div class="h-48 bg-gradient-to-r from-indigo-400 to-indigo-600"></div>
+                            <div class="p-6">
+                                <span class="text-sm text-blue-600 font-semibold">25 Desember 2023</span>
+                                <h3 class="text-xl font-semibold mt-2 mb-3">Bantuan Sembako untuk Warga</h3>
+                                <p class="text-gray-600 mb-4">BUMDes memberikan bantuan sembako kepada 100 keluarga kurang mampu di desa.</p>
+                                <button class="text-blue-600 font-semibold hover:underline">Baca Selengkapnya</button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Gallery Page -->
+        <div id="galleryPage" class="page hidden">
+            <section class="py-16 bg-white">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-4xl font-bold text-center mb-12">Galeri</h2>
+                    
+                    <!-- Photo Gallery -->
+                    <div class="mb-16">
+                        <h3 class="text-2xl font-bold mb-8">Foto Kegiatan</h3>
+                        <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-4">
+                            <div class="aspect-square bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg"></div>
+                            <div class="aspect-square bg-gradient-to-br from-green-400 to-green-600 rounded-lg"></div>
+                            <div class="aspect-square bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-lg"></div>
+                            <div class="aspect-square bg-gradient-to-br from-red-400 to-red-600 rounded-lg"></div>
+                            <div class="aspect-square bg-gradient-to-br from-purple-400 to-purple-600 rounded-lg"></div>
+                            <div class="aspect-square bg-gradient-to-br from-indigo-400 to-indigo-600 rounded-lg"></div>
+                            <div class="aspect-square bg-gradient-to-br from-pink-400 to-pink-600 rounded-lg"></div>
+                            <div class="aspect-square bg-gradient-to-br from-teal-400 to-teal-600 rounded-lg"></div>
+                        </div>
+                    </div>
+
+                    <!-- Video Gallery -->
+                    <div>
+                        <h3 class="text-2xl font-bold mb-8">Video</h3>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="bg-gray-200 rounded-lg aspect-video flex items-center justify-center">
+                                <i class="fas fa-play-circle text-4xl text-gray-500"></i>
+                            </div>
+                            <div class="bg-gray-200 rounded-lg aspect-video flex items-center justify-center">
+                                <i class="fas fa-play-circle text-4xl text-gray-500"></i>
+                            </div>
+                            <div class="bg-gray-200 rounded-lg aspect-video flex items-center justify-center">
+                                <i class="fas fa-play-circle text-4xl text-gray-500"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Reports Page -->
+        <div id="reportsPage" class="page hidden">
+            <section class="py-16 bg-white">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-4xl font-bold text-center mb-12">Laporan Transparansi</h2>
+                    
+                    <!-- Financial Summary -->
+                    <div class="grid md:grid-cols-4 gap-6 mb-16">
+                        <div class="bg-blue-50 p-6 rounded-lg text-center">
+                            <i class="fas fa-chart-line text-3xl text-blue-600 mb-3"></i>
+                            <h3 class="text-2xl font-bold text-blue-600">Rp 2.5M</h3>
+                            <p class="text-gray-600">Pendapatan 2023</p>
+                        </div>
+                        <div class="bg-green-50 p-6 rounded-lg text-center">
+                            <i class="fas fa-coins text-3xl text-green-600 mb-3"></i>
+                            <h3 class="text-2xl font-bold text-green-600">Rp 500K</h3>
+                            <p class="text-gray-600">Laba Bersih</p>
+                        </div>
+                        <div class="bg-yellow-50 p-6 rounded-lg text-center">
+                            <i class="fas fa-users text-3xl text-yellow-600 mb-3"></i>
+                            <h3 class="text-2xl font-bold text-yellow-600">1,250</h3>
+                            <p class="text-gray-600">Pelanggan Aktif</p>
+                        </div>
+                        <div class="bg-red-50 p-6 rounded-lg text-center">
+                            <i class="fas fa-briefcase text-3xl text-red-600 mb-3"></i>
+                            <h3 class="text-2xl font-bold text-red-600">15</h3>
+                            <p class="text-gray-600">Karyawan</p>
+                        </div>
+                    </div>
+
+                    <!-- Reports Download -->
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-gray-50 p-8 rounded-lg">
+                            <h3 class="text-2xl font-bold mb-6">Laporan Keuangan</h3>
+                            <div class="space-y-4">
+                                <button class="w-full bg-white p-4 rounded-lg border hover:bg-gray-50 flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-file-pdf text-red-500 mr-3"></i>
+                                        <span>Laporan Keuangan 2023</span>
+                                    </div>
+                                    <i class="fas fa-download text-gray-400"></i>
+                                </button>
+                                <button class="w-full bg-white p-4 rounded-lg border hover:bg-gray-50 flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-file-pdf text-red-500 mr-3"></i>
+                                        <span>Laporan Keuangan 2022</span>
+                                    </div>
+                                    <i class="fas fa-download text-gray-400"></i>
+                                </button>
+                                <button class="w-full bg-white p-4 rounded-lg border hover:bg-gray-50 flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-file-excel text-green-500 mr-3"></i>
+                                        <span>Data Keuangan Excel 2023</span>
+                                    </div>
+                                    <i class="fas fa-download text-gray-400"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 p-8 rounded-lg">
+                            <h3 class="text-2xl font-bold mb-6">Laporan Kegiatan</h3>
+                            <div class="space-y-4">
+                                <button class="w-full bg-white p-4 rounded-lg border hover:bg-gray-50 flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-file-pdf text-red-500 mr-3"></i>
+                                        <span>Laporan Tahunan 2023</span>
+                                    </div>
+                                    <i class="fas fa-download text-gray-400"></i>
+                                </button>
+                                <button class="w-full bg-white p-4 rounded-lg border hover:bg-gray-50 flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-file-pdf text-red-500 mr-3"></i>
+                                        <span>Laporan Unit Usaha 2023</span>
+                                    </div>
+                                    <i class="fas fa-download text-gray-400"></i>
+                                </button>
+                                <button class="w-full bg-white p-4 rounded-lg border hover:bg-gray-50 flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <i class="fas fa-file-pdf text-red-500 mr-3"></i>
+                                        <span>Laporan CSR 2023</span>
+                                    </div>
+                                    <i class="fas fa-download text-gray-400"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Financial Chart -->
+                    <div class="mt-16 bg-gray-50 p-8 rounded-lg">
+                        <h3 class="text-2xl font-bold mb-6 text-center">Grafik Pendapatan Bulanan 2023</h3>
+                        <div class="h-64 bg-white rounded-lg flex items-end justify-center p-4 space-x-2">
+                            <div class="bg-blue-500 w-8" style="height: 60%"></div>
+                            <div class="bg-blue-500 w-8" style="height: 70%"></div>
+                            <div class="bg-blue-500 w-8" style="height: 55%"></div>
+                            <div class="bg-blue-500 w-8" style="height: 80%"></div>
+                            <div class="bg-blue-500 w-8" style="height: 90%"></div>
+                            <div class="bg-blue-500 w-8" style="height: 85%"></div>
+                            <div class="bg-blue-500 w-8" style="height: 95%"></div>
+                            <div class="bg-blue-500 w-8" style="height: 100%"></div>
+                            <div class="bg-blue-500 w-8" style="height: 75%"></div>
+                            <div class="bg-blue-500 w-8" style="height: 65%"></div>
+                            <div class="bg-blue-500 w-8" style="height: 70%"></div>
+                            <div class="bg-blue-500 w-8" style="height: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Admin Page -->
+        <div id="adminPage" class="page hidden">
+            <section class="py-16 bg-white">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-4xl font-bold text-center mb-12 text-red-600">Dashboard Admin</h2>
+                    
+                    <!-- Login Form (if not logged in) -->
+                    <div id="loginForm" class="max-w-md mx-auto bg-gray-50 p-8 rounded-lg">
+                        <h3 class="text-2xl font-bold mb-6 text-center">Login Admin</h3>
+                        <form onsubmit="adminLogin(event)">
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2">Username</label>
+                                    <input type="text" id="adminUsername" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-red-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2">Password</label>
+                                    <input type="password" id="adminPassword" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-red-500">
+                                </div>
+                                <button type="submit" class="w-full bg-red-600 text-white py-3 rounded-lg hover:bg-red-700 font-semibold">
+                                    Login
+                                </button>
+                            </div>
+                        </form>
+                        <p class="text-sm text-gray-600 mt-4 text-center">Demo: admin / admin123</p>
+                    </div>
+
+                    <!-- Admin Dashboard (hidden initially) -->
+                    <div id="adminDashboard" class="hidden">
+                        <!-- Header -->
+                        <div class="flex justify-between items-center mb-8">
+                            <h3 class="text-2xl font-bold">Selamat datang, Admin</h3>
+                            <button onclick="adminLogout()" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700">
+                                <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                            </button>
+                        </div>
+
+                        <!-- Stats Cards -->
+                        <div class="grid md:grid-cols-4 gap-6 mb-8">
+                            <div class="bg-blue-50 p-6 rounded-lg">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-blue-600 text-sm font-semibold">Total Pelanggan</p>
+                                        <p class="text-2xl font-bold text-blue-600">1,250</p>
+                                    </div>
+                                    <i class="fas fa-users text-3xl text-blue-600"></i>
+                                </div>
+                            </div>
+                            <div class="bg-green-50 p-6 rounded-lg">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-green-600 text-sm font-semibold">Pendapatan Bulan Ini</p>
+                                        <p class="text-2xl font-bold text-green-600">Rp 250M</p>
+                                    </div>
+                                    <i class="fas fa-chart-line text-3xl text-green-600"></i>
+                                </div>
+                            </div>
+                            <div class="bg-yellow-50 p-6 rounded-lg">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-yellow-600 text-sm font-semibold">Pesanan Pending</p>
+                                        <p class="text-2xl font-bold text-yellow-600">15</p>
+                                    </div>
+                                    <i class="fas fa-clock text-3xl text-yellow-600"></i>
+                                </div>
+                            </div>
+                            <div class="bg-red-50 p-6 rounded-lg">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-red-600 text-sm font-semibold">Pengaduan</p>
+                                        <p class="text-2xl font-bold text-red-600">3</p>
+                                    </div>
+                                    <i class="fas fa-exclamation-triangle text-3xl text-red-600"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Management Tabs -->
+                        <div class="bg-gray-50 p-1 rounded-lg mb-8">
+                            <div class="flex space-x-1 overflow-x-auto">
+                                <button onclick="showAdminTab('content')" class="admin-tab-btn active-admin-tab px-4 py-2 rounded-lg font-semibold whitespace-nowrap">Kelola Konten</button>
+                                <button onclick="showAdminTab('orders')" class="admin-tab-btn px-4 py-2 rounded-lg font-semibold whitespace-nowrap">Pesanan</button>
+                                <button onclick="showAdminTab('customers')" class="admin-tab-btn px-4 py-2 rounded-lg font-semibold whitespace-nowrap">Pelanggan</button>
+                                <button onclick="showAdminTab('gallery')" class="admin-tab-btn px-4 py-2 rounded-lg font-semibold whitespace-nowrap">Galeri</button>
+                                <button onclick="showAdminTab('reports')" class="admin-tab-btn px-4 py-2 rounded-lg font-semibold whitespace-nowrap">Laporan</button>
+                                <button onclick="showAdminTab('settings')" class="admin-tab-btn px-4 py-2 rounded-lg font-semibold whitespace-nowrap">Pengaturan</button>
+                            </div>
+                        </div>
+
+                        <!-- Content Management Tab -->
+                        <div id="contentTab" class="admin-tab">
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div class="bg-white p-6 rounded-lg shadow">
+                                    <h4 class="text-xl font-bold mb-4">Kelola Berita</h4>
+                                    <div id="newsList" class="space-y-3">
+                                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                            <span>Launching Internet Fiber Optik</span>
+                                            <div class="space-x-2">
+                                                <button onclick="editNews(0)" class="text-blue-600 hover:text-blue-800"><i class="fas fa-edit"></i></button>
+                                                <button onclick="deleteNews(0)" class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                        </div>
+                                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                            <span>Pembukaan Toko Cabang Baru</span>
+                                            <div class="space-x-2">
+                                                <button onclick="editNews(1)" class="text-blue-600 hover:text-blue-800"><i class="fas fa-edit"></i></button>
+                                                <button onclick="deleteNews(1)" class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button onclick="addNews()" class="mt-4 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                                        <i class="fas fa-plus mr-2"></i>Tambah Berita
+                                    </button>
+                                </div>
+
+                                <div class="bg-white p-6 rounded-lg shadow">
+                                    <h4 class="text-xl font-bold mb-4">Kelola Produk</h4>
+                                    <div class="space-y-3">
+                                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                            <span>Beras Premium - Rp 12.000/kg</span>
+                                            <div class="space-x-2">
+                                                <button class="text-blue-600 hover:text-blue-800"><i class="fas fa-edit"></i></button>
+                                                <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                        </div>
+                                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                            <span>Minyak Goreng - Rp 15.000/liter</span>
+                                            <div class="space-x-2">
+                                                <button class="text-blue-600 hover:text-blue-800"><i class="fas fa-edit"></i></button>
+                                                <button class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button class="mt-4 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">
+                                        <i class="fas fa-plus mr-2"></i>Tambah Produk
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Orders Tab -->
+                        <div id="ordersTab" class="admin-tab hidden">
+                            <div class="bg-white rounded-lg shadow overflow-hidden">
+                                <div class="p-6 border-b">
+                                    <h4 class="text-xl font-bold">Daftar Pesanan</h4>
+                                </div>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full">
+                                        <thead class="bg-gray-50">
+                                            <tr>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID</th>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Pelanggan</th>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Layanan</th>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-gray-200">
+                                            <tr>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">#001</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">Ahmad Rizki</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">Internet Paket Rumahan</td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <span class="px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800">Pending</span>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm space-x-2">
+                                                    <button class="text-green-600 hover:text-green-800">Approve</button>
+                                                    <button class="text-red-600 hover:text-red-800">Reject</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">#002</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">Sari Dewi</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">Sewa Kios Kecil</td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Approved</span>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm space-x-2">
+                                                    <button class="text-blue-600 hover:text-blue-800">Detail</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Customers Tab -->
+                        <div id="customersTab" class="admin-tab hidden">
+                            <div class="bg-white rounded-lg shadow overflow-hidden">
+                                <div class="p-6 border-b">
+                                    <h4 class="text-xl font-bold">Daftar Pelanggan</h4>
+                                </div>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full">
+                                        <thead class="bg-gray-50">
+                                            <tr>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Nama</th>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Layanan</th>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Bergabung</th>
+                                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-gray-200">
+                                            <tr>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">Ahmad Rizki</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">Internet + Toko</td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Aktif</span>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">Jan 2024</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm space-x-2">
+                                                    <button class="text-blue-600 hover:text-blue-800">Detail</button>
+                                                    <button class="text-red-600 hover:text-red-800">Suspend</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">Sari Dewi</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">Internet</td>
+                                                <td class="px-6 py-4 whitespace-nowrap">
+                                                    <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Aktif</span>
+                                                </td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm">Des 2023</td>
+                                                <td class="px-6 py-4 whitespace-nowrap text-sm space-x-2">
+                                                    <button class="text-blue-600 hover:text-blue-800">Detail</button>
+                                                    <button class="text-red-600 hover:text-red-800">Suspend</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reports Tab -->
+                        <div id="reportsTab" class="admin-tab hidden">
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div class="bg-white p-6 rounded-lg shadow">
+                                    <h4 class="text-xl font-bold mb-4">Generate Laporan</h4>
+                                    <form class="space-y-4">
+                                        <div>
+                                            <label class="block text-sm font-semibold mb-2">Jenis Laporan</label>
+                                            <select class="w-full p-3 border rounded-lg">
+                                                <option>Laporan Keuangan</option>
+                                                <option>Laporan Pelanggan</option>
+                                                <option>Laporan Unit Usaha</option>
+                                                <option>Laporan Kegiatan</option>
+                                            </select>
+                                        </div>
+                                        <div class="grid grid-cols-2 gap-4">
+                                            <div>
+                                                <label class="block text-sm font-semibold mb-2">Dari Tanggal</label>
+                                                <input type="date" class="w-full p-3 border rounded-lg">
+                                            </div>
+                                            <div>
+                                                <label class="block text-sm font-semibold mb-2">Sampai Tanggal</label>
+                                                <input type="date" class="w-full p-3 border rounded-lg">
+                                            </div>
+                                        </div>
+                                        <button type="button" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700">
+                                            <i class="fas fa-download mr-2"></i>Generate & Download
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <div class="bg-white p-6 rounded-lg shadow">
+                                    <h4 class="text-xl font-bold mb-4">Laporan Terbaru</h4>
+                                    <div class="space-y-3">
+                                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                            <div>
+                                                <p class="font-semibold">Laporan Keuangan Jan 2024</p>
+                                                <p class="text-sm text-gray-600">Generated: 1 Feb 2024</p>
+                                            </div>
+                                            <button class="text-blue-600 hover:text-blue-800">
+                                                <i class="fas fa-download"></i>
+                                            </button>
+                                        </div>
+                                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                            <div>
+                                                <p class="font-semibold">Laporan Pelanggan Des 2023</p>
+                                                <p class="text-sm text-gray-600">Generated: 31 Des 2023</p>
+                                            </div>
+                                            <button class="text-blue-600 hover:text-blue-800">
+                                                <i class="fas fa-download"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Gallery Tab -->
+                        <div id="galleryTab" class="admin-tab hidden">
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div class="bg-white p-6 rounded-lg shadow">
+                                    <h4 class="text-xl font-bold mb-4">Kelola Foto</h4>
+                                    <div id="photosList" class="grid grid-cols-2 gap-4 mb-4">
+                                        <div class="relative group">
+                                            <div class="aspect-square bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg"></div>
+                                            <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center space-x-2">
+                                                <button onclick="editPhoto(0)" class="text-white hover:text-blue-300"><i class="fas fa-edit"></i></button>
+                                                <button onclick="deletePhoto(0)" class="text-white hover:text-red-300"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                        </div>
+                                        <div class="relative group">
+                                            <div class="aspect-square bg-gradient-to-br from-green-400 to-green-600 rounded-lg"></div>
+                                            <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center space-x-2">
+                                                <button onclick="editPhoto(1)" class="text-white hover:text-blue-300"><i class="fas fa-edit"></i></button>
+                                                <button onclick="deletePhoto(1)" class="text-white hover:text-red-300"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button onclick="addPhoto()" class="w-full bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+                                        <i class="fas fa-plus mr-2"></i>Upload Foto Baru
+                                    </button>
+                                </div>
+
+                                <div class="bg-white p-6 rounded-lg shadow">
+                                    <h4 class="text-xl font-bold mb-4">Kelola Video</h4>
+                                    <div id="videosList" class="space-y-3">
+                                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                            <div class="flex items-center">
+                                                <i class="fas fa-play-circle text-2xl text-gray-500 mr-3"></i>
+                                                <span>Video Profil BUMDes</span>
+                                            </div>
+                                            <div class="space-x-2">
+                                                <button onclick="editVideo(0)" class="text-blue-600 hover:text-blue-800"><i class="fas fa-edit"></i></button>
+                                                <button onclick="deleteVideo(0)" class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                        </div>
+                                        <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                            <div class="flex items-center">
+                                                <i class="fas fa-play-circle text-2xl text-gray-500 mr-3"></i>
+                                                <span>Kegiatan Pelatihan UMKM</span>
+                                            </div>
+                                            <div class="space-x-2">
+                                                <button onclick="editVideo(1)" class="text-blue-600 hover:text-blue-800"><i class="fas fa-edit"></i></button>
+                                                <button onclick="deleteVideo(1)" class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button onclick="addVideo()" class="mt-4 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">
+                                        <i class="fas fa-plus mr-2"></i>Tambah Video
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Settings Tab -->
+                        <div id="settingsTab" class="admin-tab hidden">
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div class="bg-white p-6 rounded-lg shadow">
+                                    <h4 class="text-xl font-bold mb-4">Pengaturan Website</h4>
+                                    <form class="space-y-4">
+                                        <div>
+                                            <label class="block text-sm font-semibold mb-2">Nama BUMDes</label>
+                                            <input type="text" value="BUMDes CMMSC" class="w-full p-3 border rounded-lg">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-semibold mb-2">Alamat</label>
+                                            <textarea rows="3" class="w-full p-3 border rounded-lg">Jl. Klapanunggal - Bojong, Kp. Palahlar RT. 019/008, Desa Cikahuripan, Kec. Klapanunggal, Kab. Bogor, Jawa Barat</textarea>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-semibold mb-2">Telepon</label>
+                                            <input type="tel" value="082125415593" class="w-full p-3 border rounded-lg">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-semibold mb-2">Email</label>
+                                            <input type="email" value="bumdes.cmms@gmail.com" class="w-full p-3 border rounded-lg">
+                                        </div>
+                                        <button type="button" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700">
+                                            Simpan Perubahan
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <div class="bg-white p-6 rounded-lg shadow">
+                                    <h4 class="text-xl font-bold mb-4">Pengaturan Admin</h4>
+                                    <form class="space-y-4">
+                                        <div>
+                                            <label class="block text-sm font-semibold mb-2">Username Admin</label>
+                                            <input type="text" value="admin" class="w-full p-3 border rounded-lg">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-semibold mb-2">Password Baru</label>
+                                            <input type="password" placeholder="Kosongkan jika tidak ingin mengubah" class="w-full p-3 border rounded-lg">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-semibold mb-2">Konfirmasi Password</label>
+                                            <input type="password" placeholder="Konfirmasi password baru" class="w-full p-3 border rounded-lg">
+                                        </div>
+                                        <button type="button" class="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700">
+                                            Update Admin
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contactPage" class="page hidden">
+            <section class="py-16 bg-white">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-4xl font-bold text-center mb-12">Kontak & Pengaduan</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-12">
+                        <!-- Contact Info -->
+                        <div>
+                            <h3 class="text-2xl font-bold mb-6">Informasi Kontak</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <i class="fas fa-map-marker-alt text-red-500 w-6 mr-4"></i>
+                                    <div>
+                                        <p class="font-semibold">Alamat</p>
+                                        <p class="text-gray-600">Jl. Klapanunggal - Bojong, Kp. Palahlar RT. 019/008, Desa Cikahuripan, Kec. Klapanunggal, Kab. Bogor, Jawa Barat</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-phone text-green-500 w-6 mr-4"></i>
+                                    <div>
+                                        <p class="font-semibold">Telepon</p>
+                                        <p class="text-gray-600">082125415593</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-envelope text-blue-500 w-6 mr-4"></i>
+                                    <div>
+                                        <p class="font-semibold">Email</p>
+                                        <p class="text-gray-600">bumdes.cmms@gmail.com</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fab fa-whatsapp text-green-500 w-6 mr-4"></i>
+                                    <div>
+                                        <p class="font-semibold">WhatsApp</p>
+                                        <p class="text-gray-600">+62 821-2541-5593</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Social Media -->
+                            <div class="mt-8">
+                                <h4 class="font-semibold mb-4">Media Sosial</h4>
+                                <div class="flex space-x-4">
+                                    <a href="#" class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white hover:bg-blue-700">
+                                        <i class="fab fa-facebook-f"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 bg-blue-400 rounded-full flex items-center justify-center text-white hover:bg-blue-500">
+                                        <i class="fab fa-twitter"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 bg-pink-600 rounded-full flex items-center justify-center text-white hover:bg-pink-700">
+                                        <i class="fab fa-instagram"></i>
+                                    </a>
+                                    <a href="#" class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center text-white hover:bg-red-700">
+                                        <i class="fab fa-youtube"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Map -->
+                            <div class="mt-8">
+                                <h4 class="font-semibold mb-4">Lokasi</h4>
+                                <div class="bg-gray-200 h-64 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-map text-4xl text-gray-500"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contact Form -->
+                        <div>
+                            <h3 class="text-2xl font-bold mb-6">Formulir Pengaduan</h3>
+                            <form onsubmit="submitComplaint(event)" class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2">Nama Lengkap</label>
+                                    <input type="text" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2">Email</label>
+                                    <input type="email" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2">Nomor Telepon</label>
+                                    <input type="tel" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2">Kategori</label>
+                                    <select required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                        <option value="">Pilih Kategori</option>
+                                        <option value="internet">Layanan Internet</option>
+                                        <option value="toko">Toko BUMDes</option>
+                                        <option value="sewa">Penyewaan Kios</option>
+                                        <option value="pertanian">Pertanian</option>
+                                        <option value="lainnya">Lainnya</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold mb-2">Pesan/Pengaduan</label>
+                                    <textarea required rows="5" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 font-semibold">
+                                    Kirim Pengaduan
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Content Management Modal -->
+    <div id="contentModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-2xl w-full max-h-screen overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 id="contentModalTitle" class="text-2xl font-bold">Kelola Konten</h3>
+                    <button onclick="closeContentModal()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <form id="contentForm" onsubmit="submitContentForm(event)">
+                    <div id="contentFormFields"></div>
+                    <div class="flex space-x-4 mt-6">
+                        <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 font-semibold">
+                            Simpan
+                        </button>
+                        <button type="button" onclick="closeContentModal()" class="bg-gray-500 text-white px-6 py-3 rounded-lg hover:bg-gray-600 font-semibold">
+                            Batal
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Service Form Modal -->
+    <div id="serviceModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-md w-full max-h-screen overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 id="modalTitle" class="text-2xl font-bold">Formulir Layanan</h3>
+                    <button onclick="closeServiceModal()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <form id="serviceForm" onsubmit="submitServiceForm(event)">
+                    <div id="formContent"></div>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 font-semibold mt-6">
+                        Kirim Permohonan
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-green-600 to-blue-600 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2L2 7v10c0 5.55 3.84 9.74 9 11 5.16-1.26 9-5.45 9-11V7l-10-5z"/>
+                                <path d="M9 12l2 2 4-4" stroke="white" stroke-width="2" fill="none"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">BUMDes CMMSC</h4>
+                            <p class="text-sm text-gray-400">Desa Cikahuripan</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm">Cikahuripan Makmur Mandiri Sejahtera untuk kesejahteraan masyarakat desa.</p>
+                </div>
+                
+                <div>
+                    <h5 class="font-semibold mb-4">Unit Usaha</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white">Internet Desa (DesGo.Net)</a></li>
+                        <li><a href="#" class="hover:text-white">Perdagangan & Jasa</a></li>
+                        <li><a href="#" class="hover:text-white">Pengelolaan Sampah</a></li>
+                        <li><a href="#" class="hover:text-white">Ketahanan Pangan</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-semibold mb-4">Layanan</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-white">Pendaftaran Online</a></li>
+                        <li><a href="#" class="hover:text-white">Pembayaran Digital</a></li>
+                        <li><a href="#" class="hover:text-white">Customer Service</a></li>
+                        <li><a href="#" class="hover:text-white">Laporan Transparansi</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-semibold mb-4">Kontak</h5>
+                    <div class="space-y-2 text-sm text-gray-400">
+                        <p><i class="fas fa-map-marker-alt mr-2"></i>Kp. Palahlar RT. 019/008</p>
+                        <p><i class="fas fa-phone mr-2"></i>082125415593</p>
+                        <p><i class="fas fa-envelope mr-2"></i>bumdes.cmms@gmail.com</p>
+                        <p><i class="fab fa-whatsapp mr-2"></i>+62 821-2541-5593</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-sm text-gray-400">
+                <p>&copy; 2024 BUMDes CMMSC - Cikahuripan Makmur Mandiri Sejahtera. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.add('hidden'));
+            
+            // Show selected page
+            document.getElementById(pageId + 'Page').classList.remove('hidden');
+            document.getElementById(pageId + 'Page').classList.add('fade-in');
+            
+            // Update navigation
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active-nav'));
+            event.target.classList.add('active-nav');
+            
+            // Close mobile menu
+            document.getElementById('mobileMenu').classList.add('hidden');
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Service form functionality
+        function showServiceForm(serviceType) {
+            const modal = document.getElementById('serviceModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const formContent = document.getElementById('formContent');
+            
+            let title = '';
+            let content = '';
+            
+            switch(serviceType) {
+                case 'internet':
+                    title = 'Pendaftaran Internet Desa';
+                    content = `
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Nama Lengkap</label>
+                                <input type="text" name="nama" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Alamat Lengkap</label>
+                                <textarea name="alamat" required rows="3" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Nomor Telepon</label>
+                                <input type="tel" name="telepon" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Paket Internet</label>
+                                <select name="paket" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                                    <option value="">Pilih Paket</option>
+                                    <option value="rumahan">Paket Rumahan - 25 Mbps (Rp 150.000/bulan)</option>
+                                    <option value="bisnis">Paket Bisnis - 50 Mbps (Rp 300.000/bulan)</option>
+                                    <option value="premium">Paket Premium - 100 Mbps (Rp 500.000/bulan)</option>
+                                </select>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'toko':
+                    title = 'Pemesanan Produk Toko';
+                    content = `
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Nama Pemesan</label>
+                                <input type="text" name="nama" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Alamat Pengiriman</label>
+                                <textarea name="alamat" required rows="3" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-500"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Nomor Telepon</label>
+                                <input type="tel" name="telepon" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Produk yang Dipesan</label>
+                                <textarea name="produk" required rows="4" placeholder="Contoh: Beras 5kg, Minyak goreng 2 liter, dll" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-green-500"></textarea>
+                            </div>
+                        </div>
+                    `;
+                    break;
+                case 'sewa':
+                    title = 'Booking Kios & Lapangan';
+                    content = `
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Nama Penyewa</label>
+                                <input type="text" name="nama" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-yellow-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Nomor Telepon</label>
+                                <input type="tel" name="telepon" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-yellow-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Jenis Sewa</label>
+                                <select name="jenis" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-yellow-500">
+                                    <option value="">Pilih Jenis</option>
+                                    <option value="kios-kecil">Kios Kecil (3x3m) - Rp 500.000/bulan</option>
+                                    <option value="kios-besar">Kios Besar (6x6m) - Rp 1.000.000/bulan</option>
+                                    <option value="lapangan">Lapangan - Rp 200.000/hari</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Tanggal Mulai</label>
+                                <input type="date" name="tanggal" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-yellow-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Durasi Sewa</label>
+                                <input type="text" name="durasi" required placeholder="Contoh: 6 bulan, 1 hari, dll" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-yellow-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold mb-2">Keperluan</label>
+                                <textarea name="keperluan" required rows="3" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-yellow-500"></textarea>
+                            </div>
+                        </div>
+                    `;
+                    break;
+            }
+            
+            modalTitle.textContent = title;
+            formContent.innerHTML = content;
+            modal.classList.remove('hidden');
+        }
+
+        function closeServiceModal() {
+            document.getElementById('serviceModal').classList.add('hidden');
+        }
+
+        function submitServiceForm(event) {
+            event.preventDefault();
+            
+            // Simulate form submission
+            alert('Terima kasih! Permohonan Anda telah dikirim. Tim kami akan menghubungi Anda dalam 1x24 jam.');
+            closeServiceModal();
+            
+            // Reset form
+            document.getElementById('serviceForm').reset();
+        }
+
+        function submitComplaint(event) {
+            event.preventDefault();
+            
+            // Simulate form submission
+            alert('Terima kasih! Pengaduan Anda telah diterima. Kami akan menindaklanjuti dalam 1x24 jam.');
+            
+            // Reset form
+            event.target.reset();
+        }
+
+        // Content management data
+        let newsData = [
+            { id: 0, title: 'Launching Internet Fiber Optik', date: '15 Januari 2024', content: 'BUMDes meluncurkan layanan internet fiber optik dengan kecepatan hingga 100 Mbps untuk seluruh warga desa.' },
+            { id: 1, title: 'Pembukaan Toko Cabang Baru', date: '10 Januari 2024', content: 'Toko BUMDes membuka cabang baru di RT 05 untuk melayani masyarakat dengan lebih baik.' }
+        ];
+
+        let galleryData = {
+            photos: [
+                { id: 0, title: 'Kegiatan Pelatihan', description: 'Pelatihan UMKM untuk warga desa' },
+                { id: 1, title: 'Launching Internet', description: 'Peresmian layanan internet desa' }
+            ],
+            videos: [
+                { id: 0, title: 'Video Profil BUMDes', url: '', description: 'Video profil lengkap BUMDes CMMSC' },
+                { id: 1, title: 'Kegiatan Pelatihan UMKM', url: '', description: 'Dokumentasi kegiatan pelatihan' }
+            ]
+        };
+
+        // News management functions
+        function addNews() {
+            showContentModal('news', 'add');
+        }
+
+        function editNews(id) {
+            showContentModal('news', 'edit', id);
+        }
+
+        function deleteNews(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus berita ini?')) {
+                newsData = newsData.filter(news => news.id !== id);
+                updateNewsList();
+                alert('Berita berhasil dihapus!');
+            }
+        }
+
+        function updateNewsList() {
+            const newsList = document.getElementById('newsList');
+            newsList.innerHTML = newsData.map(news => `
+                <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                    <span>${news.title}</span>
+                    <div class="space-x-2">
+                        <button onclick="editNews(${news.id})" class="text-blue-600 hover:text-blue-800"><i class="fas fa-edit"></i></button>
+                        <button onclick="deleteNews(${news.id})" class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Gallery management functions
+        function addPhoto() {
+            showContentModal('photo', 'add');
+        }
+
+        function editPhoto(id) {
+            showContentModal('photo', 'edit', id);
+        }
+
+        function deletePhoto(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus foto ini?')) {
+                galleryData.photos = galleryData.photos.filter(photo => photo.id !== id);
+                updatePhotosList();
+                alert('Foto berhasil dihapus!');
+            }
+        }
+
+        function addVideo() {
+            showContentModal('video', 'add');
+        }
+
+        function editVideo(id) {
+            showContentModal('video', 'edit', id);
+        }
+
+        function deleteVideo(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus video ini?')) {
+                galleryData.videos = galleryData.videos.filter(video => video.id !== id);
+                updateVideosList();
+                alert('Video berhasil dihapus!');
+            }
+        }
+
+        function updatePhotosList() {
+            const photosList = document.getElementById('photosList');
+            photosList.innerHTML = galleryData.photos.map((photo, index) => `
+                <div class="relative group">
+                    <div class="aspect-square bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center text-white font-semibold text-sm text-center p-2">
+                        ${photo.title}
+                    </div>
+                    <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center space-x-2">
+                        <button onclick="editPhoto(${photo.id})" class="text-white hover:text-blue-300"><i class="fas fa-edit"></i></button>
+                        <button onclick="deletePhoto(${photo.id})" class="text-white hover:text-red-300"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateVideosList() {
+            const videosList = document.getElementById('videosList');
+            videosList.innerHTML = galleryData.videos.map(video => `
+                <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                    <div class="flex items-center">
+                        <i class="fas fa-play-circle text-2xl text-gray-500 mr-3"></i>
+                        <span>${video.title}</span>
+                    </div>
+                    <div class="space-x-2">
+                        <button onclick="editVideo(${video.id})" class="text-blue-600 hover:text-blue-800"><i class="fas fa-edit"></i></button>
+                        <button onclick="deleteVideo(${video.id})" class="text-red-600 hover:text-red-800"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Content modal functions
+        function showContentModal(type, action, id = null) {
+            const modal = document.getElementById('contentModal');
+            const title = document.getElementById('contentModalTitle');
+            const fields = document.getElementById('contentFormFields');
+            
+            let modalTitle = '';
+            let formFields = '';
+            
+            if (type === 'news') {
+                modalTitle = action === 'add' ? 'Tambah Berita Baru' : 'Edit Berita';
+                const news = action === 'edit' ? newsData.find(n => n.id === id) : { title: '', date: '', content: '' };
+                
+                formFields = `
+                    <input type="hidden" name="type" value="news">
+                    <input type="hidden" name="action" value="${action}">
+                    <input type="hidden" name="id" value="${id || ''}">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Judul Berita</label>
+                            <input type="text" name="title" value="${news.title}" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Tanggal</label>
+                            <input type="text" name="date" value="${news.date}" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Konten Berita</label>
+                            <textarea name="content" rows="6" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500">${news.content}</textarea>
+                        </div>
+                    </div>
+                `;
+            } else if (type === 'photo') {
+                modalTitle = action === 'add' ? 'Upload Foto Baru' : 'Edit Foto';
+                const photo = action === 'edit' ? galleryData.photos.find(p => p.id === id) : { title: '', description: '' };
+                
+                formFields = `
+                    <input type="hidden" name="type" value="photo">
+                    <input type="hidden" name="action" value="${action}">
+                    <input type="hidden" name="id" value="${id || ''}">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Judul Foto</label>
+                            <input type="text" name="title" value="${photo.title}" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Deskripsi</label>
+                            <textarea name="description" rows="3" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500">${photo.description}</textarea>
+                        </div>
+                        ${action === 'add' ? `
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Upload Foto</label>
+                            <input type="file" name="photo" accept="image/*" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <p class="text-sm text-gray-600 mt-1">Format: JPG, PNG, GIF. Maksimal 5MB</p>
+                        </div>
+                        ` : ''}
+                    </div>
+                `;
+            } else if (type === 'video') {
+                modalTitle = action === 'add' ? 'Tambah Video Baru' : 'Edit Video';
+                const video = action === 'edit' ? galleryData.videos.find(v => v.id === id) : { title: '', url: '', description: '' };
+                
+                formFields = `
+                    <input type="hidden" name="type" value="video">
+                    <input type="hidden" name="action" value="${action}">
+                    <input type="hidden" name="id" value="${id || ''}">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Judul Video</label>
+                            <input type="text" name="title" value="${video.title}" required class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">URL Video (YouTube/Vimeo)</label>
+                            <input type="url" name="url" value="${video.url}" placeholder="https://youtube.com/watch?v=..." class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Deskripsi</label>
+                            <textarea name="description" rows="3" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500">${video.description}</textarea>
+                        </div>
+                        ${action === 'add' ? `
+                        <div>
+                            <label class="block text-sm font-semibold mb-2">Upload Video (Opsional)</label>
+                            <input type="file" name="video" accept="video/*" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <p class="text-sm text-gray-600 mt-1">Format: MP4, AVI, MOV. Maksimal 50MB. Kosongkan jika menggunakan URL</p>
+                        </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+            
+            title.textContent = modalTitle;
+            fields.innerHTML = formFields;
+            modal.classList.remove('hidden');
+        }
+
+        function closeContentModal() {
+            document.getElementById('contentModal').classList.add('hidden');
+        }
+
+        function submitContentForm(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const type = formData.get('type');
+            const action = formData.get('action');
+            const id = parseInt(formData.get('id'));
+            
+            if (type === 'news') {
+                const newsItem = {
+                    title: formData.get('title'),
+                    date: formData.get('date'),
+                    content: formData.get('content')
+                };
+                
+                if (action === 'add') {
+                    newsItem.id = newsData.length > 0 ? Math.max(...newsData.map(n => n.id)) + 1 : 0;
+                    newsData.push(newsItem);
+                    alert('Berita berhasil ditambahkan!');
+                } else {
+                    const index = newsData.findIndex(n => n.id === id);
+                    if (index !== -1) {
+                        newsData[index] = { ...newsData[index], ...newsItem };
+                        alert('Berita berhasil diperbarui!');
+                    }
+                }
+                updateNewsList();
+                
+            } else if (type === 'photo') {
+                const photoItem = {
+                    title: formData.get('title'),
+                    description: formData.get('description')
+                };
+                
+                if (action === 'add') {
+                    photoItem.id = galleryData.photos.length > 0 ? Math.max(...galleryData.photos.map(p => p.id)) + 1 : 0;
+                    galleryData.photos.push(photoItem);
+                    alert('Foto berhasil ditambahkan!');
+                } else {
+                    const index = galleryData.photos.findIndex(p => p.id === id);
+                    if (index !== -1) {
+                        galleryData.photos[index] = { ...galleryData.photos[index], ...photoItem };
+                        alert('Foto berhasil diperbarui!');
+                    }
+                }
+                updatePhotosList();
+                
+            } else if (type === 'video') {
+                const videoItem = {
+                    title: formData.get('title'),
+                    url: formData.get('url'),
+                    description: formData.get('description')
+                };
+                
+                if (action === 'add') {
+                    videoItem.id = galleryData.videos.length > 0 ? Math.max(...galleryData.videos.map(v => v.id)) + 1 : 0;
+                    galleryData.videos.push(videoItem);
+                    alert('Video berhasil ditambahkan!');
+                } else {
+                    const index = galleryData.videos.findIndex(v => v.id === id);
+                    if (index !== -1) {
+                        galleryData.videos[index] = { ...galleryData.videos[index], ...videoItem };
+                        alert('Video berhasil diperbarui!');
+                    }
+                }
+                updateVideosList();
+            }
+            
+            closeContentModal();
+        }
+
+        // Admin functionality
+        function adminLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            // Simple demo authentication
+            if (username === 'admin' && password === 'admin123') {
+                document.getElementById('loginForm').classList.add('hidden');
+                document.getElementById('adminDashboard').classList.remove('hidden');
+                showAdminTab('content');
+            } else {
+                alert('Username atau password salah! Gunakan: admin / admin123');
+            }
+        }
+
+        function adminLogout() {
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('adminDashboard').classList.add('hidden');
+            document.getElementById('adminUsername').value = '';
+            document.getElementById('adminPassword').value = '';
+        }
+
+        function showAdminTab(tabName) {
+            // Hide all admin tabs
+            const adminTabs = document.querySelectorAll('.admin-tab');
+            adminTabs.forEach(tab => tab.classList.add('hidden'));
+            
+            // Show selected tab
+            document.getElementById(tabName + 'Tab').classList.remove('hidden');
+            
+            // Update tab buttons
+            const tabButtons = document.querySelectorAll('.admin-tab-btn');
+            tabButtons.forEach(btn => btn.classList.remove('active-admin-tab'));
+            event.target.classList.add('active-admin-tab');
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('serviceModal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeServiceModal();
+            }
+        });
+
+        document.getElementById('contentModal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeContentModal();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9822a0b793f7e9d8',t:'MTc1ODM4NDk5Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
